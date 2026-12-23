@@ -1,0 +1,138 @@
+/* 노치 화면 부품: 세 시안이 함께 쓴다. notch.js가 칸 폭에 맞춰 --k로 줄이거나 키운다.
+   크기와 자리는 실제 앱 캡처(2026-12-23, 열린 노치 580x200pt, 가운데 실물 노치 197x38pt)를 재서 맞췄다. */
+.nd{text-align:left;--w:580px;--h:200px;--cw:270px;--ch:38px;position:relative;width:100%;height:calc((var(--h) + 8px)*var(--k,1));pointer-events:none}
+.nd-in{position:absolute;left:50%;top:0;width:var(--w);height:var(--h);margin-left:calc(var(--w)/-2);transform:scale(var(--k,1));transform-origin:50% 0}
+.nd-body{position:absolute;left:50%;top:0;width:var(--cw);height:var(--ch);transform:translateX(-50%);background:#000;color:#fff;border-radius:0 0 12px 12px;overflow:hidden;pointer-events:auto;
+  transition:width .34s cubic-bezier(.25,1.1,.4,1),height .34s cubic-bezier(.25,1.1,.4,1),border-radius .3s ease,background .25s}
+.nd.is-open .nd-body{width:var(--w);height:var(--h);border-radius:0 0 26px 26px;background:rgba(24,24,26,.9);-webkit-backdrop-filter:blur(28px) saturate(1.5);backdrop-filter:blur(28px) saturate(1.5);box-shadow:inset 0 -1px 0 rgba(255,255,255,.07)}
+/* 맥북 실물 노치: 열려도 가운데에 그대로 있다 */
+.nd-hw{position:absolute;left:50%;top:0;width:197px;height:38px;margin-left:-98.5px;background:#000;border-radius:0 0 10px 10px;z-index:2}
+/* 위쪽 벌어지는 모서리 */
+.nd-ear{--e:6px;position:absolute;top:0;width:var(--e);height:var(--e);left:50%;transition:margin .34s cubic-bezier(.25,1.1,.4,1),width .3s,height .3s}
+.nd.is-open .nd-ear{--e:12px}
+.nd-ear.l{margin-left:calc(var(--cw)/-2 - var(--e));background:radial-gradient(circle at 0 100%,transparent calc(var(--e) - .5px),#000 var(--e))}
+.nd-ear.r{margin-left:calc(var(--cw)/2);background:radial-gradient(circle at 100% 100%,transparent calc(var(--e) - .5px),#000 var(--e))}
+.nd.is-open .nd-ear.l{margin-left:calc(var(--w)/-2 - var(--e));background:radial-gradient(circle at 0 100%,transparent calc(var(--e) - .5px),rgba(24,24,26,.9) var(--e))}
+.nd.is-open .nd-ear.r{margin-left:calc(var(--w)/2);background:radial-gradient(circle at 100% 100%,transparent calc(var(--e) - .5px),rgba(24,24,26,.9) var(--e))}
+
+/* 닫힌 상태 */
+.nd-closed{position:absolute;left:50%;top:0;width:270px;height:38px;margin-left:-135px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;box-sizing:border-box;font-size:12px;font-weight:600;transition:opacity .2s}
+.nd.is-open .nd-closed{opacity:0}
+.nd-closed .ic{width:15px;height:15px;flex:none}
+.nd-closed span{white-space:nowrap}
+.nd-closed .l,.nd-closed .r{display:flex;align-items:center;gap:6px}
+.nd-art{width:18px;height:18px;border-radius:5px;background:#3b4a7a}
+.nd-bars{display:flex;align-items:center;gap:2px;height:14px}
+.nd-bars i{width:2.5px;border-radius:2px;background:#9aa7d8;animation:nd-bar 1s ease-in-out infinite}
+.nd-bars i:nth-child(1){height:6px;animation-delay:-.2s}.nd-bars i:nth-child(2){height:13px;animation-delay:-.6s}
+.nd-bars i:nth-child(3){height:9px;animation-delay:-.4s}.nd-bars i:nth-child(4){height:12px;animation-delay:-.8s}
+@keyframes nd-bar{50%{transform:scaleY(.35)}}
+
+/* 열린 상태 */
+.nd-open{position:absolute;left:50%;top:0;width:var(--w);height:var(--h);margin-left:calc(var(--w)/-2);opacity:0;transition:opacity .18s;box-sizing:border-box;padding:0 14px}
+/* 실제 앱처럼: 내용은 제자리에 있고, 커지는 노치 모양이 내용을 드러낸다 (녹화에서 약 0.25초) */
+.nd.is-open .nd-open{opacity:1;transition:opacity .1s}
+/* 탭은 실물 노치 양옆으로 갈라져 있다. 자리는 캡처에서 잰 가운데 x값 */
+.nd-head{position:relative;height:40px;margin:0 -14px}
+.nd-head>*{position:absolute;top:4px;left:var(--x);margin-left:-16px}
+.nd-tab{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:rgba(255,255,255,.62);transition:background .25s,color .25s;cursor:pointer;border:0;background:none;padding:0}
+.nd-tab .ic{width:16px;height:16px}
+.nd-tab.on{background:rgba(255,255,255,.1);color:#fff}
+.nd-batt{display:flex;align-items:center;gap:1px}
+.nd-head .nd-batt{top:13.5px;margin-left:-13px}
+.nd-batt b{display:block;width:25px;height:13px;border-radius:4px;background:#fff;color:rgba(0,0,0,.82);font-size:9.5px;font-weight:700;line-height:13px;text-align:center}
+.nd-batt i{width:2px;height:5px;border-radius:0 2px 2px 0;background:rgba(255,255,255,.5)}
+.nd-pages{position:relative;height:139px;margin-top:9px}
+.nd-page{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .22s;font-size:13px}
+.nd-page.on{opacity:1;visibility:visible;transition:opacity .3s .05s}
+.nd-pin{position:absolute;left:50%;bottom:5px;width:57px;height:4px;margin-left:-28.5px;border-radius:2px;background:rgba(255,255,255,.36)}
+.nd .ic{fill:currentColor;display:block}
+.nd-sub{color:rgba(255,255,255,.55)}
+
+/* 음악 */
+.p-music{display:flex;gap:15px}
+.p-music .art{width:139px;height:139px;border-radius:17px;background:#3b4a7a;display:grid;place-items:center;color:rgba(255,255,255,.75);flex:none}
+.p-music .art .ic{width:50px;height:50px}
+.p-music .meta{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:2px 0 3px;min-width:0}
+.p-music .mtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.p-music .mtop .x{display:flex;gap:14px;padding:1px 4px 0 0}
+.p-music .mtop .x .ic{width:17px;height:17px}
+.p-music h5{margin:0;font-size:14px;line-height:18px;font-weight:600;letter-spacing:-.01em}
+.p-music .mtop .nd-sub{font-size:12px;line-height:16px}
+.p-music .ctl{display:flex;justify-content:center;align-items:center;gap:27px}
+.p-music .ctl .ic{width:20px;height:20px}.p-music .ctl .big{width:25px;height:25px}
+.p-music .bar{height:4px;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden}
+.p-music .bar i{display:block;height:100%;width:38%;background:#fff;border-radius:2px;animation:nd-play 14s linear infinite}
+@keyframes nd-play{from{width:8%}to{width:100%}}
+.p-music .time{display:flex;justify-content:space-between;font-size:11px;line-height:14px;margin-top:6px;font-weight:500;font-variant-numeric:tabular-nums}
+
+/* 아래 다섯 탭의 배치·크기·투명도는 앱 소스(NotchSoundView, CalendarMonthPageView, NotchMemoView, ShelfView, NotchNetworkView)에서 읽은 값 */
+.nd-pages h6{margin:0;font-size:11px;line-height:14px;font-weight:600;color:rgba(255,255,255,.5)}
+.nd-pages .two{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+.nd-row{display:flex;align-items:center;gap:9px;height:34px;font-size:12.5px;font-weight:500;min-width:0}
+.nd-row>i{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}
+.nd-row.on>i{background:#0a84ff}
+.nd-row>i .ic{width:14px;height:14px}
+.nd-row span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nd-row em{font-style:normal;font-size:11px;color:rgba(255,255,255,.55);display:flex;align-items:center;gap:3px}
+.nd-row em .ic{width:15px;height:15px}
+.nd-row .lk{width:10px;height:10px;color:rgba(255,255,255,.4);margin-right:4px}
+
+/* 소리 */
+.p-sound{padding-top:6px}
+.p-sound .vol{display:flex;align-items:center;gap:8px;height:28px;color:rgba(255,255,255,.75)}
+.p-sound .vol>.ic{width:15px;height:15px;margin:0 5.5px;flex:none}
+.p-sound .sl{flex:1;position:relative;height:6px;border-radius:3px;background:rgba(255,255,255,.18)}
+.p-sound .sl i{position:absolute;left:0;top:0;bottom:0;width:62%;border-radius:3px;background:#0a84ff}
+.p-sound .sl b{position:absolute;left:62%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.p-sound h6{margin:12px 0 6px}
+
+/* 캘린더 */
+.p-cal{display:flex;padding:6px 0 2px}
+.p-cal .day{width:190px;flex:none}
+.p-cal .ev{display:flex;align-items:center;gap:4px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.p-cal .ev>i{width:3px;height:26px;border-radius:1.5px;flex:none}
+.p-cal .ev .n{flex:1;font-size:12px;font-weight:500;padding-left:3px}
+.p-cal .ev .h{font-size:10px;line-height:14px;text-align:right;font-variant-numeric:tabular-nums}
+.p-cal .ev small{display:block;font-size:10px;color:#a6a6a6}
+.p-cal .mon{flex:1;margin-left:18px;padding-left:18px;border-left:1px solid rgba(255,255,255,.14)}
+.p-cal .mh{display:flex;align-items:center;height:16px;margin-bottom:2px;padding-left:13px}
+.p-cal .mh strong{font-size:13px;font-weight:600;color:#ff453a;margin-right:auto}
+.p-cal .mh .ic{width:11px;height:11px;margin:0 7.5px;color:rgba(255,255,255,.5)}
+.p-cal .grid{display:grid;grid-template-columns:repeat(7,1fr);font-size:12px;text-align:center;font-variant-numeric:tabular-nums;grid-template-rows:13px;grid-auto-rows:20px;align-content:start;height:113px;overflow:hidden}
+.p-cal .grid b{font-size:10px;font-weight:600;color:rgba(255,255,255,.45);height:13px;line-height:13px}
+.p-cal .grid span{height:20px;line-height:20px}
+.p-cal .grid .nd-today{background:#ff453a;border-radius:50%;font-weight:600;width:20px;height:20px;margin:0 auto}
+
+/* 메모 */
+.p-memo{display:flex;gap:12px}
+.p-memo .pad{flex:1;height:139px;box-sizing:border-box;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);padding:12px 15px;font-size:13px;line-height:19px;white-space:pre-wrap}
+.p-memo .caret{display:inline-block;width:1.5px;height:15px;background:#fff;vertical-align:-3px;animation:nd-blink 1s steps(1) infinite}
+@keyframes nd-blink{50%{opacity:0}}
+.p-memo .btns{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.p-memo .btns i{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.p-memo .btns .ic{width:16px;height:16px}
+
+/* 서랍 */
+.p-shelf{display:flex;gap:12px}
+.p-shelf .drop{width:139px;height:139px;flex:none;box-sizing:border-box;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:500;color:rgba(255,255,255,.7)}
+.p-shelf .drop i{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;color:#fff}
+.p-shelf .drop .ic{width:22px;height:22px}
+.p-shelf .box{flex:1;height:139px;box-sizing:border-box;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);padding:0 16px;display:flex;align-items:center;gap:8px;overflow:hidden}
+.p-shelf .f{width:105px;flex:none;text-align:center;font-size:12px;font-weight:500}
+.p-shelf .f i{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 6px;border-radius:12px;background:rgba(255,255,255,.14);box-shadow:0 2px 3px rgba(0,0,0,.15)}
+.p-shelf .f .ic{width:28px;height:28px}
+.p-shelf .f span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-shelf .f.in{animation:nd-drop 4s cubic-bezier(.3,1.4,.5,1) infinite}
+@keyframes nd-drop{0%,12%{transform:translateY(-70px) scale(.8);opacity:0}26%,100%{transform:none;opacity:1}}
+
+/* 네트워크 */
+.p-net{padding-top:6px}
+.p-net .nh{display:flex;justify-content:space-between;align-items:center;height:20px;margin-bottom:4px}
+.p-net .nh span{font-size:11px;font-weight:500;color:rgba(255,255,255,.6)}
+.p-net .nd-row{height:32px}
+
+@media (prefers-reduced-motion:reduce){
+  .nd-body,.nd-ear,.nd-open,.nd-page{transition-duration:.01s!important}
+  .nd-bars i,.p-music .bar i,.p-shelf .f.in,.p-memo .caret{animation:none}
+}
